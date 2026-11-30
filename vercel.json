@@ -186,5 +186,12 @@
       "source": "/ko/tutorial",
       "destination": "/world/ko-tutorial"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/join/thai",
+      "destination": "https://be.ark.works/",
+      "permanent": false
+    }
   ]
 }
