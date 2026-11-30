@@ -7,6 +7,34 @@
       "destination": "/m"
     },
     {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "be.ark.works"
+        }
+      ],
+      "destination": "/beark/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "be.ark.works"
+        }
+      ],
+      "destination": "/beark/sitemap.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/world/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/world/sitemap.xml"
+    },
+    {
       "source": "/",
       "has": [
         {

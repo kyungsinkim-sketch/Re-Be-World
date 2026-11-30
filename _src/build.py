@@ -88,6 +88,50 @@ def to_en(h, site, page, d):
     return h, left
 
 
+# ── 검색 노출 기본기 (2026-11-30 점검 → canonical · og:url · 하위 쪽 h1 · 구조화 데이터 · 사이트별 사이트맵) ──
+APP = {
+    'beark': {'name': 'Be.Ark', 'category': 'BusinessApplication', 'os': 'macOS, Windows'},
+    'world': {'name': 'Re-Be World', 'category': 'ProductivityApplication', 'os': 'Android'},
+}
+
+
+def seo(h, site, page, ko):
+    """생성된 한 쪽에 대표 주소·공유 주소를 넣고, 하위 쪽의 첫 큰 제목을 h1로, 첫 화면에는 구조화 데이터를 넣는다. 문구는 그 쪽에 이미 있는 것만 쓴다."""
+    host = SITES[site]['host']; url = host + path(page, ko)
+    assert 'rel="canonical"' not in h and 'og:url' not in h
+    mark = '<meta name="viewport"'
+    assert h.count(mark) == 1
+    h = h.replace(mark, '<link rel="canonical" href="%s">\n<meta property="og:url" content="%s">\n%s' % (url, url, mark))
+    if page != 'home':
+        assert '<h1' not in h, '하위 쪽에 이미 h1이 있음'
+        m = re.search(r'<h2 class="d2">([\s\S]*?)</h2>', h)
+        assert m, '첫 큰 제목(h2.d2)을 못 찾음: %s %s' % (site, page)
+        h = h[:m.start()] + '<h1 class="d2">' + m.group(1) + '</h1>' + h[m.end():]
+    else:
+        desc = re.search(r'<meta name="description" content="([^"]*)"', h).group(1)
+        img = re.search(r'<meta property="og:image" content="([^"]*)"', h).group(1)
+        a = APP[site]
+        ld = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': a['name'], 'url': url, 'description': desc.replace('&quot;', '"').replace('&amp;', '&'),
+              'applicationCategory': a['category'], 'operatingSystem': a['os'], 'image': img, 'inLanguage': 'ko' if ko else 'en'}
+        h = h.replace('</head>', '<script type="application/ld+json">%s</script>\n</head>' % json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'), 1)
+    return h
+
+
+def write_maps(site, cfg, extra=()):
+    """사이트별 sitemap.xml·robots.txt → <site>/ 아래 (vercel.json이 호스트에 따라 /sitemap.xml·/robots.txt로 연결)."""
+    import datetime
+    host = cfg['host']; today = datetime.date.today().isoformat()
+    urls = []
+    for pg in cfg['pages']:
+        for ko in (False, True): urls.append((host + path(pg, ko), '1.0' if pg == 'home' and not ko else '0.9' if pg == 'home' else '0.6'))
+    urls += [(host + e, '0.3') for e in extra]
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
+        '  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n' % (u, today, p) for u, p in urls) + '</urlset>\n'
+    open('%s/%s/sitemap.xml' % (R, site), 'w').write(xml)
+    open('%s/%s/robots.txt' % (R, site), 'w').write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % host)
+    print(site, 'sitemap', len(urls))
+
+
 bad = 0
 for site, cfg in SITES.items():
     src = open('%s/_src/%s.html' % (R, site)).read()
@@ -101,8 +145,10 @@ for site, cfg in SITES.items():
         ko = localize(select(src, page), site, page, cfg['pages'], where)
         en, left = to_en(ko, site, page, d)
         if left: bad += 1; print(site, page, '남은 한글:', left[:10])
+        ko, en = seo(ko, site, page, True), seo(en, site, page, False)
         kf = 'ko.html' if page == 'home' else 'ko-%s.html' % page
         ef = 'index.html' if page == 'home' else '%s.html' % page
         open('%s/%s/%s' % (R, site, kf), 'w').write(ko); open('%s/%s/%s' % (R, site, ef), 'w').write(en)
         print(site, page, 'ok', len(ko), len(en))
+    write_maps(site, cfg, extra=('/privacy', '/ko/privacy') if site == 'world' else ())
 sys.exit(1 if bad else 0)
