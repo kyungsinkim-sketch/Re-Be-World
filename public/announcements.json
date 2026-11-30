@@ -1,5 +1,21 @@
 [
   {
+    "id": "2026-11-30-beta-1-10-4",
+    "date": "2026-11-30",
+    "lang": "ko",
+    "tag": "Update",
+    "title": "Be.Ark Beta 1.10.4 — PPT 스타일이 17종으로 늘었어요",
+    "body": "📊 PPT: 덱 스타일이 6종에서 17종으로 늘었어요. 전후 비교, 큰 숫자 하나, 말풍선 인용, 명단 장을 만들어요. 12장이 넘는 덱은 목차를 먼저 확인하고 다섯 장씩 만들어요.\n🔎 전략 리서치: 소비자 목소리를 정해진 기준표로 한 건씩 읽고, 가설마다 근거 숫자와 판정 초안을 내요. 네이버 검색 추이를 함께 보고, 결과를 한 화면으로 정리해요.\n🌐 웹: 로그인 정보를 이 기기의 보안 저장소에 저장해 다음에는 바로 들어가요. 저장하기 전에 먼저 물어봐요.\n✉️ 메일: 메일 요약에 첨부 파일 목록이 나오고, 첨부 파일을 에이전트 폴더에 저장해요.\n🛠 고침: 긴 PPT 미리보기가 빨리 열려요. 웹 화면이 바뀐 뒤 엉뚱한 곳이 눌리던 문제를 고쳤어요."
+  },
+  {
+    "id": "2026-11-30-beta-1-10-4",
+    "date": "2026-11-30",
+    "lang": "en",
+    "tag": "Update",
+    "title": "Be.Ark Beta 1.10.4 — 17 deck styles for PowerPoint",
+    "body": "📊 PowerPoint: deck styles grew from 6 to 17. New layouts: before and after, one big number, quote bubbles and a team roster. Decks longer than 12 slides start with an outline you confirm, then build five slides at a time.\n🔎 Strategy research: the agent reads each consumer voice against a fixed codebook and gives every hypothesis its supporting numbers and a draft verdict. Naver search trends sit alongside, and the result opens as one screen.\n🌐 Web: sign-in details can be saved in this device's secure storage so you get straight in next time. The app asks before saving.\n✉️ Mail: the mail digest lists attachments and can save them into the agent folder.\n🛠 Fixes: long decks open faster in preview. Clicks no longer land on the wrong element after a page changes."
+  },
+  {
     "id": "2026-11-19-beta-1-10-3",
     "date": "2026-11-19",
     "lang": "ko",
