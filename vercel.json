@@ -35,6 +35,20 @@
       "destination": "/world/sitemap.xml"
     },
     {
+      "source": "/llms.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "be.ark.works"
+        }
+      ],
+      "destination": "/beark/llms.txt"
+    },
+    {
+      "source": "/llms.txt",
+      "destination": "/world/llms.txt"
+    },
+    {
       "source": "/",
       "has": [
         {
@@ -192,6 +206,35 @@
       "source": "/join/thai",
       "destination": "https://be.ark.works/",
       "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(beark|world)/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(beark|world)/media/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(favicon.ico|icon-192.png|icon-512.png|apple-touch-icon.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
     }
   ]
 }

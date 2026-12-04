@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<style>
+html,body{height:100%;margin:0;background:#000;color:#fff;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 24px;text-align:center}
+h1{font-size:16px;font-weight:600;margin:0}
+p{font-size:13px;color:#9a9a9a;margin:0 0 14px}
+a{display:inline-flex;align-items:center;height:44px;padding:0 18px;border:1px solid #3a3a3a;border-radius:10px;color:#fff;text-decoration:none;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1 id="t">We can't find this page</h1>
+<p id="d">The address may have changed. Start again from the home page.</p>
+<a id="a" href="/">Go to home</a>
+</main>
+<script>
+if(/^\/ko(\/|$)/.test(location.pathname)||/^ko/i.test(navigator.language||'')){document.documentElement.lang='ko';document.title='페이지를 찾지 못했어요';t.textContent='페이지를 찾지 못했어요';d.textContent='주소가 바뀌었을 수 있어요. 첫 화면에서 다시 시작해요.';a.textContent='첫 화면으로 가기';a.href='/ko'}
+</script>
+</body>
+</html>

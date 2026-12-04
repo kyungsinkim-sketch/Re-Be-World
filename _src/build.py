@@ -93,46 +93,111 @@ def to_en(h, site, page, d):
 
 # ── 검색 노출 기본기 (2026-11-30 점검 → canonical · og:url · 하위 쪽 h1 · 구조화 데이터 · 사이트별 사이트맵) ──
 APP = {
-    'beark': {'name': 'Be.Ark', 'category': 'BusinessApplication', 'os': 'macOS, Windows'},
-    'world': {'name': 'Re-Be World', 'category': 'ProductivityApplication', 'os': 'Android'},
+    'beark': {'name': 'Be.Ark', 'category': 'BusinessApplication', 'os': 'macOS, Windows', 'org': 'Paulus Co.,Ltd.', 'free': True},
+    'world': {'name': 'Re-Be World', 'category': 'ProductivityApplication', 'os': 'Android', 'org': 'REBE WORLD FZCO', 'free': False},
 }
+ICONS = ('<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">\n'
+         '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">\n')
+_dates = {}
+
+
+def first_date(rel):
+    """파일이 저장소에 처음 올라간 날 (영상의 올린 날짜로 쓴다)."""
+    if rel not in _dates:
+        import subprocess
+        o = subprocess.run(['git', '-C', R, 'log', '--diff-filter=A', '--follow', '--format=%aI', '--', rel], capture_output=True, text=True).stdout.split()
+        _dates[rel] = o[-1] if o else None
+    return _dates[rel]
+
+
+def plain(t):
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t)).replace('&amp;', '&').replace('&quot;', '"').strip()
+
+
+def videos(h, site, page, host, title, desc):
+    """화면의 글에서 이름·설명을 가져와 영상 정보를 만든다 (지원하는 문서 쪽 = 줄마다, 튜토리얼 = 그 쪽의 영상 하나). 새 문구는 쓰지 않는다."""
+    out = []
+    def one(v, name, d):
+        poster = re.search(r'poster="([^"]+)"', v); mp4 = re.search(r'<source src="([^"]+\.mp4)"', v)
+        if not (poster and mp4 and name): return
+        day = first_date(mp4.group(1).lstrip('/'))
+        if not day: return
+        out.append({'@type': 'VideoObject', 'name': name, 'description': d or name, 'thumbnailUrl': host + poster.group(1), 'contentUrl': host + mp4.group(1), 'uploadDate': day})
+    if page == 'formats':
+        for row in re.findall(r'<div class="fmt-row">([\s\S]*?</video>)', h):
+            n = re.search(r'<div class="l1">([\s\S]*?)</div>', row); d = re.search(r'<p class="l4"[^>]*>([\s\S]*?)</p>', row)
+            f = re.search(r'<div class="fmt-name"><b>([\s\S]*?)</b>', row)
+            one(re.search(r'<video[\s\S]*</video>', row).group(0), ('%s: %s' % (plain(f.group(1)), plain(n.group(1)))) if n and f else None, plain(d.group(1)) if d else None)
+    elif page == 'tutorial':
+        v = re.search(r'<video[\s\S]*?</video>', h)
+        if v: one(v.group(0), title, desc)
+    return out
 
 
 def seo(h, site, page, ko):
-    """생성된 한 쪽에 대표 주소·공유 주소를 넣고, 하위 쪽의 첫 큰 제목을 h1로, 첫 화면에는 구조화 데이터를 넣는다. 문구는 그 쪽에 이미 있는 것만 쓴다."""
-    host = SITES[site]['host']; url = host + path(page, ko)
+    """생성된 한 쪽에 대표 주소·공유 주소·사이트 아이콘을 넣고, 하위 쪽의 첫 큰 제목을 h1로, 쪽마다 구조화 데이터를 넣는다. 문구는 그 쪽에 이미 있는 것만 쓴다."""
+    host = SITES[site]['host']; url = host + path(page, ko); home = host + path('home', ko)
     assert 'rel="canonical"' not in h and 'og:url' not in h
     mark = '<meta name="viewport"'
     assert h.count(mark) == 1
-    h = h.replace(mark, '<link rel="canonical" href="%s">\n<meta property="og:url" content="%s">\n%s' % (url, url, mark))
+    h = h.replace(mark, '<link rel="canonical" href="%s">\n<meta property="og:url" content="%s">\n<meta property="og:site_name" content="%s">\n<meta property="og:locale" content="%s">\n%s%s' % (
+        url, url, APP[site]['name'], 'ko_KR' if ko else 'en_US', ICONS, mark))
+    if not ko:   # 영문 쪽은 한글 글꼴(2MB)을 미리 받지 않는다 — 한글 글자가 나올 때만 받는다
+        h = h.replace('<link rel="preload" href="/beark/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>\n', '')
+    un = lambda t: t.replace('&quot;', '"').replace('&amp;', '&')
+    title = un(re.search(r'<title>([^<]*)</title>', h).group(1))
+    desc = un(re.search(r'<meta name="description" content="([^"]*)"', h).group(1))
+    img = re.search(r'<meta property="og:image" content="([^"]*)"', h).group(1)
+    a = APP[site]; lang = 'ko' if ko else 'en'
+    org = {'@type': 'Organization', '@id': host + '/#org', 'name': a['org'], 'url': host + '/', 'logo': host + '/icon-512.png'}
+    web = {'@type': 'WebSite', '@id': host + '/#site', 'name': a['name'], 'url': host + '/', 'inLanguage': ['en', 'ko'], 'publisher': {'@id': host + '/#org'}}
     if page != 'home':
         assert '<h1' not in h, '하위 쪽에 이미 h1이 있음'
         m = re.search(r'<h2 class="d2">([\s\S]*?)</h2>', h)
         assert m, '첫 큰 제목(h2.d2)을 못 찾음: %s %s' % (site, page)
+        h1 = plain(m.group(1))
         h = h[:m.start()] + '<h1 class="d2">' + m.group(1) + '</h1>' + h[m.end():]
+        graph = [org, web,
+                 {'@type': 'WebPage', '@id': url, 'url': url, 'name': title, 'description': desc, 'inLanguage': lang, 'isPartOf': {'@id': host + '/#site'}, 'primaryImageOfPage': img},
+                 {'@type': 'BreadcrumbList', 'itemListElement': [
+                     {'@type': 'ListItem', 'position': 1, 'name': a['name'], 'item': home},
+                     {'@type': 'ListItem', 'position': 2, 'name': h1, 'item': url}]}]
     else:
-        desc = re.search(r'<meta name="description" content="([^"]*)"', h).group(1)
-        img = re.search(r'<meta property="og:image" content="([^"]*)"', h).group(1)
-        a = APP[site]
-        ld = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': a['name'], 'url': url, 'description': desc.replace('&quot;', '"').replace('&amp;', '&'),
-              'applicationCategory': a['category'], 'operatingSystem': a['os'], 'image': img, 'inLanguage': 'ko' if ko else 'en'}
-        h = h.replace('</head>', '<script type="application/ld+json">%s</script>\n</head>' % json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'), 1)
+        app = {'@type': 'SoftwareApplication', 'name': a['name'], 'url': url, 'description': desc, 'applicationCategory': a['category'], 'operatingSystem': a['os'],
+               'image': img, 'inLanguage': lang, 'publisher': {'@id': host + '/#org'}}
+        if a['free']: app['offers'] = {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}
+        graph = [org, web, app]
+    graph += videos(h, site, page, host, title, desc)
+    ld = {'@context': 'https://schema.org', '@graph': graph}
+    h = h.replace('</head>', '<script type="application/ld+json">%s</script>\n</head>' % json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'), 1)
     return h
 
 
-def write_maps(site, cfg, extra=()):
-    """사이트별 sitemap.xml·robots.txt → <site>/ 아래 (vercel.json이 호스트에 따라 /sitemap.xml·/robots.txt로 연결)."""
+def write_maps(site, cfg, extra=(), info=None):
+    """사이트별 sitemap.xml · robots.txt · llms.txt → <site>/ 아래 (vercel.json이 호스트에 따라 /sitemap.xml 등으로 연결)."""
+    import subprocess
+    host = cfg['host']
+    day = subprocess.run(['git', '-C', R, 'log', '-1', '--format=%as', '--', '_src/%s.html' % site, '_src/en-%s.json' % site, '%s/media' % site], capture_output=True, text=True).stdout.strip()
     import datetime
-    host = cfg['host']; today = datetime.date.today().isoformat()
-    urls = []
-    for pg in cfg['pages']:
-        for ko in (False, True): urls.append((host + path(pg, ko), '1.0' if pg == 'home' and not ko else '0.9' if pg == 'home' else '0.6'))
-    urls += [(host + e, '0.3') for e in extra]
-    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
-        '  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n' % (u, today, p) for u, p in urls) + '</urlset>\n'
+    changed = subprocess.run(['git', '-C', R, 'status', '--porcelain', '--', '_src', '%s/media' % site], capture_output=True, text=True).stdout.strip()
+    if changed or not day: day = datetime.date.today().isoformat()
+    rows = []
+    for pg in list(cfg['pages']) + [e for e in extra]:
+        en, ko = (host + path(pg, False), host + path(pg, True)) if pg in cfg['pages'] else (host + pg, host + '/ko' + pg)
+        pr = ('1.0', '0.9') if pg == 'home' else ('0.6', '0.6') if pg in cfg['pages'] else ('0.3', '0.3')
+        alt = '<xhtml:link rel="alternate" hreflang="en" href="%s"/><xhtml:link rel="alternate" hreflang="ko" href="%s"/><xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % (en, ko, en)
+        for u, p in ((en, pr[0]), (ko, pr[1])):
+            rows.append('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority>%s</url>\n' % (u, day, p, alt))
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(rows) + '</urlset>\n')
     open('%s/%s/sitemap.xml' % (R, site), 'w').write(xml)
     open('%s/%s/robots.txt' % (R, site), 'w').write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % host)
-    print(site, 'sitemap', len(urls))
+    # llms.txt — 그 쪽의 제목·설명을 그대로 옮긴 목록 (AI 검색용)
+    name = APP[site]['name']; L = ['# %s' % name, '', '> %s' % info[('home', False)][1], '', '## Pages', '']
+    for pg in cfg['pages']: L.append('- [%s](%s): %s' % (info[(pg, False)][0], host + path(pg, False), info[(pg, False)][1]))
+    L += ['', '## 한국어', '']
+    for pg in cfg['pages']: L.append('- [%s](%s): %s' % (info[(pg, True)][0], host + path(pg, True), info[(pg, True)][1]))
+    open('%s/%s/llms.txt' % (R, site), 'w').write('\n'.join(L) + '\n')
+    print(site, 'sitemap', len(rows))
 
 
 bad = 0
@@ -141,7 +206,7 @@ for site, cfg in SITES.items():
     d = json.load(open('%s/_src/en-%s.json' % (R, site)))
     miss = [k for k in strings(src) if k not in d]
     if miss: bad += 1; print(site, '번역 없음:', miss)
-    where = {}
+    where = {}; info = {}
     for pg in cfg['pages']:
         for i in re.findall(r'\bid="([A-Za-z0-9_-]+)"', select(src, pg)): where.setdefault(i, pg)
     for page in cfg['pages']:
@@ -149,9 +214,11 @@ for site, cfg in SITES.items():
         en, left = to_en(ko, site, page, d)
         if left: bad += 1; print(site, page, '남은 한글:', left[:10])
         ko, en = seo(ko, site, page, True), seo(en, site, page, False)
+        for k, t in ((True, ko), (False, en)):
+            info[(page, k)] = (re.search(r'<title>([^<]*)</title>', t).group(1).replace('&amp;', '&'), re.search(r'<meta name="description" content="([^"]*)"', t).group(1).replace('&quot;', '"').replace('&amp;', '&'))
         kf = 'ko.html' if page == 'home' else 'ko-%s.html' % page
         ef = 'index.html' if page == 'home' else '%s.html' % page
         open('%s/%s/%s' % (R, site, kf), 'w').write(ko); open('%s/%s/%s' % (R, site, ef), 'w').write(en)
         print(site, page, 'ok', len(ko), len(en))
-    write_maps(site, cfg, extra=('/privacy', '/ko/privacy') if site == 'world' else ())
+    write_maps(site, cfg, extra=('/privacy',) if site == 'world' else (), info=info)
 sys.exit(1 if bad else 0)
