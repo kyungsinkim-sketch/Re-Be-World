@@ -1,19 +1,19 @@
 {
-  "version": "1.10.4",
-  "notes": "Be.Ark 1.10.4 — PPT 스타일 17종과 새 구성, 전략 리서치 기준표·가설판·검색 추이, 웹 로그인 정보 저장",
-  "pub_date": "2026-11-30T04:21:43Z",
+  "version": "1.10.5",
+  "notes": "Be.Ark 1.10.5 — 한글 문서의 표와 편집기 개선, PDF 양식 채우기, 전자책·메일 파일 읽기, 긴 작업에서 대화 이어 가기",
+  "pub_date": "2026-12-04T09:20:00Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUOEtUYjczazNXYXN2cUlJZGgwM1VkeHJHYVR0eHpRTS9VWkRoeVJCUUl2V3ZBWWxqWEl2NE9xK3hHU0V2ckJBQ3hIazE5K1VhVHZaYnh4bnp3YkRIQ1ZENDhGLy9YdWdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDExMjc1CWZpbGU6QmUuQXJrLmFwcC50YXIuZ3oKUmxsR2dxUU9mT095SENmWmhTd2dqaGt3aklDWUlaRlhuNjRHVU91aXpsem95ZmJNRS8zYUpFVHNlMTBZOEJuRlJuYkMwOGxJVWpwVVJQY1FpYWRIQ2c9PQo=",
-      "url": "https://github.com/kyungsinkim-sketch/Re-Be-World/releases/download/v1.10.4/Be.Ark_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUOEtUYjczazNXYWxncTF6K2lZcjRxcDkyRlowY1ZobFIrZHpHMHB3V0UvbnRIeXJJU3pwRE9FNXdOdWxUN2E5UzJMYm1mOWw5bmZYVlBuM0RramQ2eHNSYzYyMWxLbUFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzczODgwCWZpbGU6QmUuQXJrLmFwcC50YXIuZ3oKSmpLVDVtQkFWbXhkWEVVd3FSMThwaE9EN3Znand3Mzd4K1lzMy8wODFJTm5PdVZWRnJqMEo1OFFTYnF4TEFrOFVwYU9EK3JFb2Z5S1NkWlM4REx5Qmc9PQo=",
+      "url": "https://github.com/kyungsinkim-sketch/Re-Be-World/releases/download/v1.10.5/Be.Ark_aarch64.app.tar.gz"
     },
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUOEtUYjczazNXYXM0NjMvbWRLb092bDcwRkw3djYyNHNDMDU2NS8rd1N5eHh6TURLQmNNNUN2N0VUWFJtWTVrcjA4bVY3MitRUmRhZWJLZU0xTmtjV3F5d1M5ckFYbHdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDExMjQxCWZpbGU6QmUuQXJrLmFwcC50YXIuZ3oKYkxqMzdFYkNHSG91Y3NPR1Z6L1FxemVON05jU0NER2plZnZILzloM3pzK0VyZkV6R09qck05L1pHRE1iWm1hNWRNbmN3dCtnTjRiL3pYanlpcCt4RFE9PQo=",
-      "url": "https://github.com/kyungsinkim-sketch/Re-Be-World/releases/download/v1.10.4/Be.Ark_x64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUOEtUYjczazNXYXBNQm5JaGFWdk10WVJ4L3BFMmhkYTYwclVqWXJBcUlBdlRjcXQ0M2J1SWFYeVZMN3I1bU1TbmFINjNQNU9WRTlHQ2JOOENxWUsyVzkzQXY2RjIzTkFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzczODU3CWZpbGU6QmUuQXJrLmFwcC50YXIuZ3oKWm9MSm1nb1NHM2hucWF4cWNhemJwMUtvUDlqZHZGa3hpWU1LS1VUSTNiYkM2cURCNCtPMmVweC82U0pJMkdkK0FkOG5nT0ZKdEdOY2ljKzQyVGFwQkE9PQo=",
+      "url": "https://github.com/kyungsinkim-sketch/Re-Be-World/releases/download/v1.10.5/Be.Ark_x64.app.tar.gz"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUOEtUYjczazNXYW9vdmdSSFhZNXZ1RHRsaW5ieEhaSGZjM05tVk4vWGFkc2grZ1JCSWE5OERIeHNpNDg5Ykd0WU4rQkpRTWhvUS9nRGQzdDFGMXBsUi81L1I1RkpNMGdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDEyMDEyCWZpbGU6QmUuQXJrXzEuMTAuNF94NjQtc2V0dXAuZXhlCkp4WFROM2hnYzV4ZnFpUGJrZVVTWitOaWtwbzBKWkZ3eFNlaXNFUkd5U3FmbEZTaTg3Q085T0RyOGwrZ1ZVRVNVeDMyRTVrVVZzK09ycVZwL09RbkFRPT0K",
-      "url": "https://github.com/kyungsinkim-sketch/Re-Be-World/releases/download/v1.10.4/Be.Ark_1.10.4_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUOEtUYjczazNXYWlwVUFpZjhGMGdjTkoxc0FNcEFDYVRUcEJFVFlSdHk1c2tmaDdsYTVvZVliZmdMaUhZNWtuNHB4NVdsREFZdW84NWhJaEtRRnJzME9YK0cyYlVWL1E4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Mzc1MzM0CWZpbGU6QmUuQXJrXzEuMTAuNV94NjQtc2V0dXAuZXhlCmdlNmcrbjVXOXdzSm9iWUtvTDdyT1VQZ2RHd0NWOHo3WTQzWDcrSnlnbjFzSnliM3JQbjhWZ0d6M3VXeHZpcE5IS2N3anRIbFo0czBGcksxazZseUNBPT0K",
+      "url": "https://github.com/kyungsinkim-sketch/Re-Be-World/releases/download/v1.10.5/Be.Ark_1.10.5_x64-setup.exe"
     }
   }
 }

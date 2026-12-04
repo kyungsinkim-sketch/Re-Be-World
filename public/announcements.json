@@ -1,5 +1,21 @@
 [
   {
+    "id": "2026-12-04-beta-1-10-5",
+    "date": "2026-12-04",
+    "lang": "ko",
+    "tag": "Update",
+    "title": "Be.Ark Beta 1.10.5 — 한글 문서에 실제 표가 들어가요",
+    "body": "📄 한글: 새 문서의 표가 실제 표로 들어가요. 편집기에서 낱말을 더블클릭해 고르고, 도구 상자의 저장, 되돌리기, 다시 실행 버튼을 써요.\n🖊 PDF: PDF 양식에 글, 날짜, 서명 그림을 넣어요.\n📚 파일 읽기: 전자책(.epub), 메일 파일(.eml, .msg), 압축 파일(.zip)을 읽어요.\n🎬 영상 분석: 장면을 더 촘촘하게 잡아요. 자막이나 받아쓰기로 장면마다 나레이션을 붙여요.\n💬 대화: 긴 작업에서도 앞에서 정한 내용을 이어 가요. 채팅이 최신 글을 따라가요.\n🛠 고침: PPT 편집기가 시작 화면에서 멈추던 문제와, 한글 입력 상태에서 저장과 되돌리기 단축키가 안 되던 문제를 고쳤어요."
+  },
+  {
+    "id": "2026-12-04-beta-1-10-5",
+    "date": "2026-12-04",
+    "lang": "en",
+    "tag": "Update",
+    "title": "Be.Ark Beta 1.10.5 — Real tables in HWP documents",
+    "body": "📄 HWP: tables in new documents are now real table objects. In the editor, double-click a word to select it, and use the Save, Undo and Redo buttons in the toolbar.\n🖊 PDF: fill PDF forms with text, dates and a signature image.\n📚 Reading files: the agent reads e-books (.epub), mail files (.eml, .msg) and archives (.zip).\n🎬 Video analysis: scene detection catches more cuts, and each scene gets its narration from captions or on-device transcription.\n💬 Conversations: the agent keeps earlier decisions in long tasks, and the chat stays on the newest message.\n🛠 Fixes: the PowerPoint editor no longer stops on its start screen. Save and undo shortcuts work while typing in Korean."
+  },
+  {
     "id": "2026-11-30-beta-1-10-4",
     "date": "2026-11-30",
     "lang": "ko",
