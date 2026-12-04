@@ -13,7 +13,10 @@ SITES = {
     'world': {'host': 'https://www.re-be.world', 'pages': ['home', 'tutorial']},
 }
 RAW = {'world': [('<h1 class="d1">창작 바깥의 일은<br><span class="grad">에이전트</span>에게 맡겨요</h1>',
-                  '<h1 class="d1">Leave everything outside your craft<br>to your <span class="grad">agent</span></h1>')], 'beark': []}
+                  '<h1 class="d1">Leave everything outside your craft<br>to your <span class="grad">agent</span></h1>')],
+       # 12-04 빠불로: 영문 쪽 Pro 스킬 그림이 한글 화면 → 스토리보드·전략 리서치는 영어 구동 영상으로. 창작 ERP는 화면이 한글·원화 전용이라 영문 쪽 그림에서는 뺀다(글 소개는 그대로).
+       'beark': [('<figure><img src="/beark/media/beark-storyboard.jpg" width="1800" height="1180" loading="lazy" alt=""><figcaption class="l5">스토리보드</figcaption></figure><figure><img src="/beark/media/beark-strategy.jpg" width="1800" height="1180" loading="lazy" alt=""><figcaption class="l5">전략 리서치 스튜디오</figcaption></figure><figure><img src="/beark/media/beark-erp.jpg" width="1800" height="1180" loading="lazy" alt=""><figcaption class="l5">1인 창작자 전용 ERP</figcaption></figure>',
+                  '<figure><video autoplay muted loop playsinline preload="none" poster="/beark/media/beark-storyboard-en-poster.jpg" width="1440" height="900"><source src="/beark/media/beark-storyboard-en.webm" type="video/webm"><source src="/beark/media/beark-storyboard-en.mp4" type="video/mp4"></video><figcaption class="l5">Storyboard</figcaption></figure><figure><video autoplay muted loop playsinline preload="none" poster="/beark/media/beark-strategy-en-poster.jpg" width="1440" height="900"><source src="/beark/media/beark-strategy-en.webm" type="video/webm"><source src="/beark/media/beark-strategy-en.mp4" type="video/mp4"></video><figcaption class="l5">Strategy Research Studio</figcaption></figure>')]}
 STRIP = r'<style[\s\S]*?</style>|<script[\s\S]*?</script>|<!--[\s\S]*?-->'
 
 
