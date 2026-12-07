@@ -206,6 +206,94 @@
       "source": "/join/thai",
       "destination": "https://be.ark.works/",
       "permanent": false
+    },
+    {
+      "source": "/formats",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.re-be.world"
+        }
+      ],
+      "destination": "https://be.ark.works/formats",
+      "permanent": true
+    },
+    {
+      "source": "/why",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.re-be.world"
+        }
+      ],
+      "destination": "https://be.ark.works/why",
+      "permanent": true
+    },
+    {
+      "source": "/pricing",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.re-be.world"
+        }
+      ],
+      "destination": "https://be.ark.works/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/news",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.re-be.world"
+        }
+      ],
+      "destination": "https://be.ark.works/news",
+      "permanent": true
+    },
+    {
+      "source": "/ko/formats",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.re-be.world"
+        }
+      ],
+      "destination": "https://be.ark.works/ko/formats",
+      "permanent": true
+    },
+    {
+      "source": "/ko/why",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.re-be.world"
+        }
+      ],
+      "destination": "https://be.ark.works/ko/why",
+      "permanent": true
+    },
+    {
+      "source": "/ko/pricing",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.re-be.world"
+        }
+      ],
+      "destination": "https://be.ark.works/ko/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/ko/news",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.re-be.world"
+        }
+      ],
+      "destination": "https://be.ark.works/ko/news",
+      "permanent": true
     }
   ],
   "headers": [
