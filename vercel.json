@@ -294,6 +294,28 @@
       ],
       "destination": "https://be.ark.works/ko/news",
       "permanent": true
+    },
+    {
+      "source": "/how-it-works",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.re-be.world"
+        }
+      ],
+      "destination": "/tutorial",
+      "permanent": true
+    },
+    {
+      "source": "/ko/how-it-works",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.re-be.world"
+        }
+      ],
+      "destination": "/ko/tutorial",
+      "permanent": true
     }
   ],
   "headers": [
