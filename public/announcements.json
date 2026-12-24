@@ -1,5 +1,21 @@
 [
   {
+    "id": "2026-12-24-beta-1-10-8",
+    "date": "2026-12-24",
+    "lang": "ko",
+    "tag": "Update",
+    "title": "Be.Ark Beta 1.10.8 — ChatGPT 모델 오류를 한 번 더 고쳤어요",
+    "body": "🛠 1.10.7로 올린 뒤에도 일부 유료 계정에서 \"모델을 쓸 수 없어요\" 오류가 났어요. 이제 고른 모델을 쓸 수 없으면 그 계정에서 쓸 수 있는 모델로 자동으로 넘어가 답해요.\n🔁 모델이 계속 거절되면 ChatGPT 연결 도구를 최신으로 올리고 다시 시도해요."
+  },
+  {
+    "id": "2026-12-24-beta-1-10-8",
+    "date": "2026-12-24",
+    "lang": "en",
+    "tag": "Update",
+    "title": "Be.Ark Beta 1.10.8 — one more fix for the ChatGPT model error",
+    "body": "🛠 Some paid accounts still saw \"model can't be used\" after updating to 1.10.7. Now, if the model you picked isn't available, Be.Ark switches automatically to one your account can use and answers.\n🔁 If models keep being rejected, Be.Ark updates its ChatGPT connector and tries again."
+  },
+  {
     "id": "2026-12-24-beta-1-10-7",
     "date": "2026-12-24",
     "lang": "ko",
